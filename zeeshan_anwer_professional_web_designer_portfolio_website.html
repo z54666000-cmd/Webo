@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zeeshan Anwer – Professional Web Designer & UI/UX Designer</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Fonts: Syne & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CDN for responsive utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#060B17',
+              navyCard: '#0D1527',
+              navyBorder: '#1E2B4A',
+              cyan: '#00F0FF',
+              blue: '#2563EB',
+              electric: '#3B82F6',
+              accent: '#38BDF8'
+            }
+          },
+          fontFamily: {
+            heading: ['Syne', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060B17;
+      color: #E2E8F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Syne', sans-serif;
+    }
+    /* Ambient glow elements */
+    .bg-mesh-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      background: 
+        radial-gradient(circle at 15% 20%, rgba(0, 240, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(37, 99, 235, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(14, 165, 233, 0.06) 0%, transparent 55%);
+    }
+    /* Glassmorphism Classes */
+    .glass-nav {
+      background: rgba(6, 11, 23, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.12);
+    }
+    .glass-card {
+      background: rgba(13, 21, 39, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card:hover {
+      border-color: rgba(0, 240, 255, 0.4);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px -10px rgba(0, 240, 255, 0.2);
+    }
+    .glass-input {
+      background: rgba(8, 14, 28, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #F8FAFC;
+      transition: all 0.25s ease;
+    }
+    .glass-input:focus {
+      background: rgba(13, 21, 39, 0.9);
+      border-color: #00F0FF;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+      outline: none;
+      color: #FFFFFF;
+    }
+    /* Neon Glow & Text Accents */
+    .text-glow {
+      text-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+    }
+    .electric-gradient-text {
+      background: linear-gradient(135deg, #FFFFFF 20%, #00F0FF 60%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .blue-gradient-text {
+      background: linear-gradient(135deg, #00F0FF 0%, #3B82F6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Buttons */
+    .btn-electric-primary {
+      background: linear-gradient(135deg, #00F0FF 0%, #2563EB 100%);
+      color: #040814;
+      font-weight: 700;
+      border: none;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+    }
+    .btn-electric-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
+      color: #000;
+    }
+    .btn-electric-outline {
+      background: rgba(0, 240, 255, 0.05);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: #00F0FF;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .btn-electric-outline:hover {
+      background: rgba(0, 240, 255, 0.15);
+      border-color: #00F0FF;
+      color: #FFFFFF;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+      transform: translateY(-2px);
+    }
+    /* Profile Frame */
+    .profile-frame {
+      position: relative;
+      border-radius: 2.25rem;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(0, 240, 255, 0.6), rgba(37, 99, 235, 0.2), rgba(0, 240, 255, 0.1));
+      box-shadow: 0 25px 50px -12px rgba(0, 240, 255, 0.25);
+    }
+    .profile-inner {
+      border-radius: 2rem;
+      overflow: hidden;
+      background: #0B1120;
+    }
+    /* Badge styling */
+    .tech-pill {
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      color: #7DD3FC;
+      transition: all 0.2s ease;
+    }
+    .tech-pill:hover {
+      background: rgba(0, 240, 255, 0.18);
+      border-color: #00F0FF;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="selection:bg-cyan-500 selection:text-black">
+
+  <!-- Ambient Glow Background -->
+  <div class="bg-mesh-glow"></div>
+
+  <!-- Main Content Wrapper -->
+  <div class="relative z-10">
+
+    <!-- NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300" id="mainNav">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          
+          <!-- Logo: ZA -->
+          <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-heading font-extrabold text-black text-xl shadow-[0_0_20px_rgba(0,240,255,0.4)] group-hover:scale-105 group-hover:shadow-[0_0_25px_rgba(0,240,255,0.7)] transition-all">
+              ZA
+            </div>
+            <div class="hidden sm:block">
+              <span class="font-heading font-bold text-lg text-white tracking-wide block leading-tight">Zeeshan Anwer</span>
+              <span class="text-xs text-cyan-400 font-medium tracking-wider uppercase">Web & UI/UX Designer</span>
+            </div>
+          </a>
+
+          <!-- Desktop Nav Links -->
+          <nav class="hidden md:flex items-center gap-8">
+            <a href="#home" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Home</a>
+            <a href="#about" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">About Me</a>
+            <a href="#skills" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">My Skills</a>
+            <a href="#services" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Services</a>
+            <a href="#portfolio" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Portfolio</a>
+            <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Contact</a>
+          </nav>
+
+          <!-- Hire Me CTA & Mobile Toggle -->
+          <div class="flex items-center gap-4">
+            <a href="#contact" class="btn-electric-primary px-6 py-2.5 rounded-full text-sm font-bold flex items-center gap-2 group">
+              <span>Hire Me</span>
+              <i class="bi bi-arrow-up-right font-bold transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+            </a>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobileMenuBtn" type="button" class="md:hidden text-slate-300 hover:text-cyan-400 text-2xl p-1 focus:outline-none" aria-label="Toggle navigation">
+              <i class="bi bi-list"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden px-4 pt-2 pb-6 border-t border-slate-800 bg-[#070D1B]/95 backdrop-blur-2xl">
+        <div class="flex flex-col space-y-3 pt-2">
+          <a href="#home" class="mobile-nav-link text-slate-300 hover:text-cyan-400 px-3 py-2 rounded-lg text-base font-medium">Home</a>
+          <a href="#about" class="mobile-nav-link text-slate-300 hover:text-cyan-400 px-3 py-2 rounded-lg text-base font-medium">About Me</a>
+          <a href="#skills" class="mobile-nav-link text-slate-300 hover:text-cyan-400 px-3 py-2 rounded-lg text-base font-medium">My Skills</a>
+          <a href="#services" class="mobile-nav-link text-slate-300 hover:text-cyan-400 px-3 py-2 rounded-lg text-base font-medium">Services</a>
+          <a href="#portfolio" class="mobile-nav-link text-slate-300 hover:text-cyan-400 px-3 py-2 rounded-lg text-base font-medium">Portfolio</a>
+          <a href="#contact" class="mobile-nav-link text-slate-300 hover:text-cyan-400 px-3 py-2 rounded-lg text-base font-medium">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="min-h-screen pt-32 pb-20 flex items-center justify-center relative overflow-hidden">
+      <!-- Glow spots behind hero -->
+      <div class="absolute top-1/3 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Hero Text Left (7 cols) -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium mb-6 backdrop-blur-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+              <span class="w-2 h-2 rounded-full bg-cyan-400 -ml-4"></span>
+              <span>Available for Freelance & Full-time Roles</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-4 leading-none">
+              Hi, I'm <br class="hidden sm:inline">
+              <span class="electric-gradient-text">Zeeshan Anwer</span>
+            </h1>
+
+            <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-cyan-400 mb-6 font-heading">
+              Professional Web Designer & UI/UX Designer
+            </h2>
+
+            <p class="text-base sm:text-lg text-slate-300 max-w-2xl mb-10 leading-relaxed mx-auto lg:mx-0 font-normal">
+              I create modern, creative and user-friendly websites with beautiful designs and excellent user experiences. Bridging strategic aesthetics with seamless frontend engineering.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-12">
+              <a href="#portfolio" class="btn-electric-primary px-8 py-4 rounded-xl text-base font-bold flex items-center gap-2.5">
+                <span>View My Work</span>
+                <i class="bi bi-briefcase-fill text-black"></i>
+              </a>
+              <a href="#contact" class="btn-electric-outline px-8 py-4 rounded-xl text-base font-semibold flex items-center gap-2.5">
+                <span>Contact Me</span>
+                <i class="bi bi-chat-dots-fill text-cyan-400"></i>
+              </a>
+            </div>
+
+            <!-- Quick Metrics / Highlights -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold text-white font-heading">50+</p>
+                <p class="text-xs sm:text-sm text-slate-400">Web Projects</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold text-cyan-400 font-heading">100%</p>
+                <p class="text-xs sm:text-sm text-slate-400">Client Satisfaction</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold text-white font-heading">5★</p>
+                <p class="text-xs sm:text-sm text-slate-400">Quality Rating</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Image Right (5 cols) -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-md sm:max-w-lg lg:max-w-md">
+              
+              <!-- Decorative Neon Glow Rings -->
+              <div class="absolute -top-6 -right-6 w-32 h-32 bg-cyan-400/20 rounded-full blur-2xl"></div>
+              <div class="absolute -bottom-8 -left-8 w-44 h-44 bg-blue-600/30 rounded-full blur-3xl"></div>
+
+              <!-- Profile Frame with Rounded Corners and Subtle Shadow -->
+              <div class="profile-frame">
+                <div class="profile-inner aspect-square relative group">
+                  <img 
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpz_RVfSVJlkV6JRX9XPXk0Q1QZu1c_VLTs4iEc8RCUXiwT7NZBLdPKwPrVZ1Cg9-9Qg6QQYqlk1Wt5IgkfFYwc7es_V7zwNK-0t1k89w2AkefVgkjpwwhF4n4lwpmdWrRuWxVsEcLgoxxXbRU7ooA60aPaeWSy8Gxl-O7xeKNAExjMPV_zYf2zt4qJ-E0zr3DKdppeibJvc6jhvFH3PK0Lg7EY0x3RhfasoDtsfPv" 
+                    alt="Zeeshan Anwer - Professional Web Designer" 
+                    class="w-full h-full object-cover object-center transform transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <!-- Subtle gradient vignette over photo -->
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#060B17] via-transparent to-transparent opacity-60"></div>
+                </div>
+              </div>
+
+              <!-- Floating Experience Badge -->
+              <div class="absolute -bottom-5 -left-5 sm:bottom-4 sm:-left-8 glass-card py-3 px-5 rounded-2xl flex items-center gap-3 border border-cyan-500/30 shadow-2xl">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl">
+                  <i class="bi bi-shield-check"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400 font-medium">Design Guarantee</div>
+                  <div class="text-sm font-bold text-white font-heading">Pixel-Perfect UX</div>
+                </div>
+              </div>
+
+              <!-- Floating Interactive Pill -->
+              <div class="absolute -top-4 -right-4 glass-card py-2.5 px-4 rounded-xl flex items-center gap-2 border border-blue-500/30 shadow-xl hidden sm:flex">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs font-semibold text-slate-200">Web & UI/UX Specialist</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="py-24 relative border-t border-slate-800/60 bg-[#070D1D]/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <p class="text-cyan-400 font-bold uppercase tracking-wider text-xs sm:text-sm mb-2">Discover My Story</p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white">About Me</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-cyan-400 to-blue-600 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Left Info Cards / Highlights (5 cols) -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="glass-card p-6 sm:p-8 rounded-3xl relative overflow-hidden">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-2xl mb-5">
+                <i class="bi bi-lightning-charge-fill"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Design Philosophy</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Design isn't merely how it looks—it's fundamentally about how it functions and delivers value. Every color, micro-interaction, and layout decision serves to elevate user engagement.
+              </p>
+            </div>
+
+            <div class="glass-card p-6 sm:p-8 rounded-3xl relative overflow-hidden">
+              <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-2xl mb-5">
+                <i class="bi bi-award-fill"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Clean Frontend Craft</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Writing clean, semantic HTML5, CSS3, JavaScript, and Bootstrap code that renders lightning fast across every single screen size and browser.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Narrative (7 cols) -->
+          <div class="lg:col-span-7">
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mb-6 leading-snug">
+              Passionate Web Designer Crafting <span class="text-cyan-400">Impactful Digital Journeys</span>
+            </h3>
+            
+            <p class="text-slate-300 text-base sm:text-lg mb-6 leading-relaxed">
+              Hello! I'm <strong class="text-white font-semibold">Zeeshan Anwer</strong>, a dedicated Web Designer and UI/UX Designer driven by the passion to turn creative concepts into functional, aesthetic digital products. Over years of hands-on design and code execution, I specialize in crafting high-converting landing pages, robust e-commerce solutions, and bespoke business websites.
+            </p>
+
+            <p class="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed">
+              I believe in a holistic design workflow: starting with intuitive user research and wireframing in Figma, progressing into modern UI styling with glassmorphism and balanced contrast, and finally building responsive, interactive websites using modern web standards.
+            </p>
+
+            <!-- Key traits grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-2 gap-4 mb-8 text-sm">
+              <div class="flex items-center gap-3">
+                <i class="bi bi-check-circle-fill text-cyan-400 text-lg"></i>
+                <span class="text-slate-200 font-medium">Bespoke UI/UX Concepts</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="bi bi-check-circle-fill text-cyan-400 text-lg"></i>
+                <span class="text-slate-200 font-medium">100% Mobile Responsive</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="bi bi-check-circle-fill text-cyan-400 text-lg"></i>
+                <span class="text-slate-200 font-medium">Fast Performance & SEO</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="bi bi-check-circle-fill text-cyan-400 text-lg"></i>
+                <span class="text-slate-200 font-medium">Ongoing Client Support</span>
+              </div>
+            </div>
+
+            <!-- Download CV & Contact Action -->
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="#contact" class="btn-electric-primary px-8 py-3.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2.5">
+                <i class="bi bi-download"></i>
+                <span>Download CV</span>
+              </a>
+              <a href="#skills" class="btn-electric-outline px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base flex items-center gap-2">
+                <span>Explore Skills</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MY SKILLS SECTION -->
+    <section id="skills" class="py-24 relative border-t border-slate-800/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <p class="text-cyan-400 font-bold uppercase tracking-wider text-xs sm:text-sm mb-2">Technical Proficiency</p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white">My Skills</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-cyan-400 to-blue-600 mx-auto mt-4 rounded-full"></div>
+          <p class="text-slate-400 mt-4 text-base">Core technologies, tools and methodologies I leverage daily to construct world-class web experiences.</p>
+        </div>
+
+        <!-- Modern Skill Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <!-- 1. HTML5 -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between group">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="bi bi-filetype-html"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">HTML5</h3>
+              <p class="text-slate-400 text-sm mb-6">Semantic structuring, accessibility (a11y), clean DOM architecture, and SEO-friendly markup.</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-400 mb-1 font-semibold">
+                <span>Proficiency</span>
+                <span class="text-cyan-400">95%</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-orange-400 to-cyan-400 h-full rounded-full" style="width: 95%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. CSS3 -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between group">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="bi bi-filetype-css"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">CSS3</h3>
+              <p class="text-slate-400 text-sm mb-6">Advanced Flexbox, CSS Grid layouts, keyframe animations, glassmorphism, and custom properties.</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-400 mb-1 font-semibold">
+                <span>Proficiency</span>
+                <span class="text-cyan-400">92%</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-400 to-cyan-400 h-full rounded-full" style="width: 92%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. JavaScript -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between group">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="bi bi-filetype-js"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">JavaScript</h3>
+              <p class="text-slate-400 text-sm mb-6">ES6+ syntax, DOM manipulation, asynchronous fetching, interactive components, and dynamic state.</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-400 mb-1 font-semibold">
+                <span>Proficiency</span>
+                <span class="text-cyan-400">88%</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-yellow-400 to-cyan-400 h-full rounded-full" style="width: 88%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Bootstrap -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between group">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="bi bi-bootstrap-fill"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Bootstrap</h3>
+              <p class="text-slate-400 text-sm mb-6">Bootstrap 5 responsive grid system, mobile-first breakpoints, utilities, modals, and navigation.</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-400 mb-1 font-semibold">
+                <span>Proficiency</span>
+                <span class="text-cyan-400">94%</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-purple-400 to-cyan-400 h-full rounded-full" style="width: 94%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Responsive Web Design -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between group">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="bi bi-phone-flip"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Responsive Web Design</h3>
+              <p class="text-slate-400 text-sm mb-6">Flawless adaptation across 320px mobile screens up to 4K ultra-wide monitors without compromise.</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-400 mb-1 font-semibold">
+                <span>Proficiency</span>
+                <span class="text-cyan-400">96%</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-full rounded-full" style="width: 96%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. UI/UX Design -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between group">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-pink-500/10 border border-pink-500/20 text-pink-400 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="bi bi-palette-fill"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">UI/UX Design</h3>
+              <p class="text-slate-400 text-sm mb-6">User journeys, wireframing, high-fidelity prototypes, information hierarchy, and cognitive design.</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-400 mb-1 font-semibold">
+                <span>Proficiency</span>
+                <span class="text-cyan-400">90%</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-pink-400 to-cyan-400 h-full rounded-full" style="width: 90%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Figma -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between group">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="bi bi-vector-pen"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Figma</h3>
+              <p class="text-slate-400 text-sm mb-6">Auto-layout mastery, interactive prototyping, atomic design systems, and design tokens handoff.</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-400 mb-1 font-semibold">
+                <span>Proficiency</span>
+                <span class="text-cyan-400">92%</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-400 to-cyan-400 h-full rounded-full" style="width: 92%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Performance & Speed -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between group">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-cyan-400/10 border border-cyan-400/20 text-cyan-300 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="bi bi-speedometer2"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Performance & Speed</h3>
+              <p class="text-slate-400 text-sm mb-6">Asset minification, image compression, Core Web Vitals optimization, and 60fps animations.</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-400 mb-1 font-semibold">
+                <span>Proficiency</span>
+                <span class="text-cyan-400">95%</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-cyan-300 to-blue-500 h-full rounded-full" style="width: 95%"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-24 relative border-t border-slate-800/60 bg-[#070D1D]/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <p class="text-cyan-400 font-bold uppercase tracking-wider text-xs sm:text-sm mb-2">Tailored Solutions</p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Services</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-cyan-400 to-blue-600 mx-auto mt-4 rounded-full"></div>
+          <p class="text-slate-400 mt-4 text-base">Comprehensive web and design services engineered to deliver real business impact.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <!-- 1. Website Design -->
+          <div class="glass-card p-8 rounded-3xl relative overflow-hidden group">
+            <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:bg-cyan-500/20 transition-all">
+              <i class="bi bi-layout-text-window-reverse"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">Website Design</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Custom-crafted website interfaces tailored specifically to your brand voice. From conceptual moodboards to full layouts that captivate your audience immediately.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-2 mb-6">
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Modern aesthetic trends</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Brand style consistency</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Clean typography & color systems</li>
+            </ul>
+            <a href="#contact" class="text-cyan-400 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">
+              <span>Book Service</span> <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- 2. UI/UX Design -->
+          <div class="glass-card p-8 rounded-3xl relative overflow-hidden group">
+            <div class="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/30 text-blue-400 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:bg-blue-500/20 transition-all">
+              <i class="bi bi-bezier2"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">UI/UX Design</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              User-centered wireframing, interactive prototyping, and frictionless user flows. I turn complex products into intuitive, delightful digital interfaces.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-2 mb-6">
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Wireframing & user journeys</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Interactive clickable prototypes</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Usability testing & refinement</li>
+            </ul>
+            <a href="#contact" class="text-cyan-400 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">
+              <span>Book Service</span> <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- 3. Responsive Website Development -->
+          <div class="glass-card p-8 rounded-3xl relative overflow-hidden group">
+            <div class="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:bg-purple-500/20 transition-all">
+              <i class="bi bi-code-slash"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">Responsive Website Development</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Pixel-perfect implementation using HTML5, CSS3, JavaScript, and Bootstrap. Robust responsive behavior ensuring seamless rendering across iOS, Android, laptops, and desktops.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-2 mb-6">
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Clean, well-commented code</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Cross-browser compatibility</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Mobile-first architecture</li>
+            </ul>
+            <a href="#contact" class="text-cyan-400 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">
+              <span>Book Service</span> <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- 4. Landing Page Design -->
+          <div class="glass-card p-8 rounded-3xl relative overflow-hidden group">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:bg-emerald-500/20 transition-all">
+              <i class="bi bi-rocket-takeoff-fill"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">Landing Page Design</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              High-converting, laser-focused single-page sales and product launch destinations designed to turn casual visitors into loyal paying customers.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-2 mb-6">
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Conversion-focused call-to-actions</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Fast load speeds</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Lead generation funnels</li>
+            </ul>
+            <a href="#contact" class="text-cyan-400 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">
+              <span>Book Service</span> <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- 5. Portfolio Website Design -->
+          <div class="glass-card p-8 rounded-3xl relative overflow-hidden group">
+            <div class="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:bg-amber-500/20 transition-all">
+              <i class="bi bi-person-badge-fill"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">Portfolio Website Design</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Bespoke digital showcases for creative professionals, developers, executives, and agencies seeking to highlight achievements and secure premium contracts.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-2 mb-6">
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Showcase gallery design</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Personal branding integration</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Interactive case studies</li>
+            </ul>
+            <a href="#contact" class="text-cyan-400 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">
+              <span>Book Service</span> <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- 6. Custom Web Consulting (Bonus value) -->
+          <div class="glass-card p-8 rounded-3xl relative overflow-hidden group border-dashed border-cyan-500/30">
+            <div class="w-16 h-16 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-all">
+              <i class="bi bi-chat-square-quote-fill"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">UI/UX Audit & Consulting</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Comprehensive evaluation of your existing web product. Pinpoint UX bottlenecks, accessibility barriers, and visual weaknesses to unlock higher conversion rates.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-2 mb-6">
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Heuristic UX evaluation</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Visual hierarchy overhaul</li>
+              <li class="flex items-center gap-2"><i class="bi bi-check2 text-cyan-400"></i> Actionable redesign roadmap</li>
+            </ul>
+            <a href="#contact" class="text-cyan-400 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">
+              <span>Request Audit</span> <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="py-24 relative border-t border-slate-800/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <p class="text-cyan-400 font-bold uppercase tracking-wider text-xs sm:text-sm mb-2">Featured Work</p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Portfolio</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-cyan-400 to-blue-600 mx-auto mt-4 rounded-full"></div>
+          <p class="text-slate-400 mt-4 text-base">Selected projects showcasing modern UI design, interactive flair, and clean frontend implementation.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+
+          <!-- Project 1: Shoe Store Website -->
+          <div class="glass-card rounded-3xl overflow-hidden group">
+            <div class="aspect-video w-full overflow-hidden relative">
+              <img 
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo45M5JbzonqiKsoLflB_xtdBbEg-avL46VpUSTDcUEYVUJrz5Ueb6D89W1nJoYfbWcuf2xUYMksHo9YiBXrljd23WQxd6ZUE0GehtmgyZQ-PtkmoUI7k6FJdHHcWQJ6HY2zqCPFFC66_MEkJdmDTeqvgM5HjatFQuZrDSNE4Busluiz4CaMmrucQUVhxYcmHCZXJWlDLi17xfuyooxCZs6s26MUQozRR8bCf1mTzw" 
+                alt="Shoe Store Website - Aethel Nova-X" 
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0D1527] via-transparent to-transparent opacity-80"></div>
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-950/80 border border-cyan-400/40 text-cyan-300 backdrop-blur-md">
+                  E-Commerce / Dark Neon
+                </span>
+              </div>
+            </div>
+            <div class="p-6 sm:p-8">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">Shoe Store Website</h3>
+                <span class="text-xs text-slate-400">Web Design & UI/UX</span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                A sleek, futuristic e-commerce concept for luxury streetwear sneakers with electric cyan and neon orange accents, customized product grid cards, interactive filters, and streamlined cart UX.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">UI/UX Design</span>
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">HTML5 / CSS3</span>
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Bootstrap 5</span>
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Figma</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <a href="#contact" class="btn-electric-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                  <span>View Project</span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </a>
+                <button type="button" class="btn-electric-outline px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2">
+                  <i class="bi bi-github"></i>
+                  <span>Code Preview</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Barber Shop Website -->
+          <div class="glass-card rounded-3xl overflow-hidden group">
+            <div class="aspect-video w-full overflow-hidden relative">
+              <img 
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIJUU1HhfhKb9nO2l9pRb6wHGF6l3oEe3gZN81XO2DofCWxmQxE4l3WrT7iD2PAoKCm28atRAa4O8ni3EpoZQNH-X9OWkUYn2NdG_NWUSuOozDlnRpCF-WBbQa8zaYGXhbjDJUouDKbis-Q2fPooCqictTdXb4Qh8BAqdlzulADM7x9ABOe9ZdlnbRh-j71ILPZ3sJBZ3qG2UdpXwHtVpKm1ws4bgMaWdNvpRUXD4U" 
+                alt="Barber Shop Website - The Gilded Shear" 
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0D1527] via-transparent to-transparent opacity-80"></div>
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-950/80 border border-amber-400/40 text-amber-300 backdrop-blur-md">
+                  Luxury Grooming / Booking
+                </span>
+              </div>
+            </div>
+            <div class="p-6 sm:p-8">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">Barber Shop Website</h3>
+                <span class="text-xs text-slate-400">Web Design & Booking Flow</span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                Premium grooming salon web interface featuring dark wood and leather tones, gold accents, interactive services menu cards, barber scheduling calendar, and seamless appointment booking.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Landing Page</span>
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Responsive Design</span>
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">JavaScript</span>
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Booking UX</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <a href="#contact" class="btn-electric-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                  <span>View Project</span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </a>
+                <button type="button" class="btn-electric-outline px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2">
+                  <i class="bi bi-github"></i>
+                  <span>Code Preview</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: Business Website -->
+          <div class="glass-card rounded-3xl overflow-hidden group">
+            <div class="aspect-video w-full overflow-hidden relative">
+              <img 
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBen7Uvg6GL32EjWD4Gio0FHou8A8lsfqgUVLRaf-xAEbnnulK4wm_vWrKWrGTObwrM2FwrXPm12l69o6XYbWzpeIPc-CpA3vbCg7a7SeuQyTthaCI2cP57wK7xEixGg21q_NAm64Ma8HokAoekLHpwhTQ29Am3PRC3pAKkXTOhlClxbhZgHH1LNHugfeOJM74xk7CiBHVmXFSwA2VldYIlrW1MTRthM7LpECzLY-Ng" 
+                alt="Business Website - Quantum Agency Dashboard" 
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0D1527] via-transparent to-transparent opacity-80"></div>
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-950/80 border border-blue-400/40 text-blue-300 backdrop-blur-md">
+                  Corporate / SaaS Platform
+                </span>
+              </div>
+            </div>
+            <div class="p-6 sm:p-8">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">Business Website</h3>
+                <span class="text-xs text-slate-400">Corporate & Analytics</span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                Sophisticated digital agency and corporate dashboard website with glassmorphic metric cards, interactive revenue visualizers, team productivity trackers, and enterprise client portals.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Dashboard UI</span>
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Bootstrap 5</span>
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Glassmorphism</span>
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Data Visualization</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <a href="#contact" class="btn-electric-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                  <span>View Project</span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </a>
+                <button type="button" class="btn-electric-outline px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2">
+                  <i class="bi bi-github"></i>
+                  <span>Code Preview</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: Personal Portfolio Website -->
+          <div class="glass-card rounded-3xl overflow-hidden group">
+            <div class="aspect-video w-full overflow-hidden relative bg-gradient-to-br from-slate-900 via-navy-900 to-[#0B1528] flex items-center justify-center p-6 border-b border-slate-800">
+              <div class="w-full h-full rounded-2xl border border-cyan-500/30 p-4 bg-[#080E1C]/80 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                  </div>
+                  <span class="text-xs text-cyan-400 font-mono">portfolio.zeeshan.design</span>
+                </div>
+                <div class="text-center py-4">
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 flex items-center justify-center mx-auto text-black font-extrabold text-lg mb-2">ZA</div>
+                  <div class="text-white font-bold text-base">Zeeshan Anwer Portfolio</div>
+                  <div class="text-xs text-slate-400">Cybernetic Dark Navy & Electric Cyan</div>
+                </div>
+                <div class="flex gap-2">
+                  <div class="h-2 w-1/3 bg-cyan-500/40 rounded-full"></div>
+                  <div class="h-2 w-1/2 bg-blue-500/40 rounded-full"></div>
+                </div>
+              </div>
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-950/80 border border-cyan-400/40 text-cyan-300 backdrop-blur-md">
+                  Personal Branding / Showcase
+                </span>
+              </div>
+            </div>
+            <div class="p-6 sm:p-8">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">Personal Portfolio Website</h3>
+                <span class="text-xs text-slate-400">Signature Concept</span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                High-impact personal portfolio website tailored for web designers, featuring deep navy glassmorphism, responsive navigation chrome, integrated showcase modals, and a contact gateway.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Personal Branding</span>
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Responsive Layout</span>
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Interactive JS</span>
+                <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Dark Navy Theme</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <a href="#home" class="btn-electric-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                  <span>Live Experience</span>
+                  <i class="bi bi-eye-fill"></i>
+                </a>
+                <button type="button" class="btn-electric-outline px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2">
+                  <i class="bi bi-file-earmark-code"></i>
+                  <span>Architecture</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 relative border-t border-slate-800/60 bg-[#070D1D]/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <p class="text-cyan-400 font-bold uppercase tracking-wider text-xs sm:text-sm mb-2">Let's Connect</p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Contact Me</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-cyan-400 to-blue-600 mx-auto mt-4 rounded-full"></div>
+          <p class="text-slate-400 mt-4 text-base">Have an exciting project, freelance inquiry, or design collaboration in mind? Send me a message!</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <!-- Contact Info Left (5 cols) -->
+          <div class="lg:col-span-5 space-y-6">
+            
+            <div class="glass-card p-6 sm:p-8 rounded-3xl">
+              <h3 class="text-xl font-bold text-white mb-6">Contact Information</h3>
+              
+              <div class="space-y-6">
+                <!-- Location -->
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl shrink-0">
+                    <i class="bi bi-geo-alt-fill"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Location</h4>
+                    <p class="text-white font-medium">Available Worldwide / Remote</p>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-xl shrink-0">
+                    <i class="bi bi-envelope-fill"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Email Address</h4>
+                    <a href="mailto:contact@zeeshananwer.design" class="text-white hover:text-cyan-400 transition-colors font-medium">contact@zeeshananwer.design</a>
+                  </div>
+                </div>
+
+                <!-- Response Time -->
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                    <i class="bi bi-clock-history"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Response Time</h4>
+                    <p class="text-white font-medium">Within 24 Hours Guaranteed</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Social Links -->
+              <div class="pt-8 mt-8 border-t border-slate-800">
+                <h4 class="text-sm font-semibold text-slate-400 mb-4 uppercase tracking-wider">Follow My Work</h4>
+                <div class="flex items-center gap-3">
+                  <a href="#" class="w-11 h-11 rounded-xl bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-black hover:bg-cyan-400 hover:border-cyan-400 flex items-center justify-center transition-all text-lg" aria-label="LinkedIn">
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                  <a href="#" class="w-11 h-11 rounded-xl bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-black hover:bg-cyan-400 hover:border-cyan-400 flex items-center justify-center transition-all text-lg" aria-label="GitHub">
+                    <i class="bi bi-github"></i>
+                  </a>
+                  <a href="#" class="w-11 h-11 rounded-xl bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-black hover:bg-cyan-400 hover:border-cyan-400 flex items-center justify-center transition-all text-lg" aria-label="Dribbble">
+                    <i class="bi bi-dribbble"></i>
+                  </a>
+                  <a href="#" class="w-11 h-11 rounded-xl bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-black hover:bg-cyan-400 hover:border-cyan-400 flex items-center justify-center transition-all text-lg" aria-label="Behance">
+                    <i class="bi bi-behance"></i>
+                  </a>
+                  <a href="#" class="w-11 h-11 rounded-xl bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-black hover:bg-cyan-400 hover:border-cyan-400 flex items-center justify-center transition-all text-lg" aria-label="Twitter">
+                    <i class="bi bi-twitter-x"></i>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Contact Form Right (7 cols) -->
+          <div class="lg:col-span-7">
+            <div class="glass-card p-6 sm:p-10 rounded-3xl relative">
+              
+              <h3 class="text-2xl font-bold text-white mb-2">Send a Message</h3>
+              <p class="text-slate-400 text-sm mb-8">Fill in the details below and I'll get back to you promptly with answers or a project quote.</p>
+
+              <!-- Form with Success Message Alert Container -->
+              <div id="formAlert" class="hidden mb-6 p-4 rounded-2xl bg-cyan-950/80 border border-cyan-400 text-cyan-200 text-sm flex items-center gap-3">
+                <i class="bi bi-check-circle-fill text-cyan-400 text-lg"></i>
+                <span>Thank you! Your message has been sent successfully. I will get back to you within 24 hours.</span>
+              </div>
+
+              <form id="contactForm" onsubmit="event.preventDefault(); handleSubmit();" class="space-y-6">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <!-- Full Name -->
+                  <div>
+                    <label for="fullName" class="block text-sm font-semibold text-slate-300 mb-2">Full Name <span class="text-cyan-400">*</span></label>
+                    <input 
+                      type="text" 
+                      id="fullName" 
+                      required 
+                      placeholder="e.g. John Doe"
+                      class="glass-input w-full px-4 py-3.5 rounded-xl text-sm"
+                    >
+                  </div>
+
+                  <!-- Email Address -->
+                  <div>
+                    <label for="emailAddress" class="block text-sm font-semibold text-slate-300 mb-2">Email Address <span class="text-cyan-400">*</span></label>
+                    <input 
+                      type="email" 
+                      id="emailAddress" 
+                      required 
+                      placeholder="e.g. john@example.com"
+                      class="glass-input w-full px-4 py-3.5 rounded-xl text-sm"
+                    >
+                  </div>
+                </div>
+
+                <!-- Subject -->
+                <div>
+                  <label for="subject" class="block text-sm font-semibold text-slate-300 mb-2">Subject <span class="text-cyan-400">*</span></label>
+                  <input 
+                    type="text" 
+                    id="subject" 
+                    required 
+                    placeholder="e.g. New Website Redesign Project Inquiry"
+                    class="glass-input w-full px-4 py-3.5 rounded-xl text-sm"
+                  >
+                </div>
+
+                <!-- Message -->
+                <div>
+                  <label for="message" class="block text-sm font-semibold text-slate-300 mb-2">Message <span class="text-cyan-400">*</span></label>
+                  <textarea 
+                    id="message" 
+                    rows="5" 
+                    required 
+                    placeholder="Describe your project, timeline, and goals..."
+                    class="glass-input w-full px-4 py-3.5 rounded-xl text-sm resize-none"
+                  ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div>
+                  <button 
+                    type="submit" 
+                    id="submitBtn"
+                    class="btn-electric-primary w-full py-4 rounded-xl text-base font-bold flex items-center justify-center gap-2 group"
+                  >
+                    <span>Send Message</span>
+                    <i class="bi bi-send-fill text-black group-hover:translate-x-1 transition-transform"></i>
+                  </button>
+                </div>
+
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800 bg-[#040710] py-16 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-12 border-b border-slate-800/80">
+          
+          <!-- Identity -->
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-heading font-extrabold text-black text-xl shadow-[0_0_20px_rgba(0,240,255,0.3)]">
+              ZA
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white font-heading">Zeeshan Anwer</h3>
+              <p class="text-xs text-cyan-400 font-medium">Professional Web Designer & UI/UX Designer</p>
+            </div>
+          </div>
+
+          <!-- Quick Navigation Links -->
+          <nav class="flex flex-wrap justify-center gap-6 text-sm text-slate-400 font-medium">
+            <a href="#home" class="hover:text-cyan-400 transition-colors">Home</a>
+            <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
+            <a href="#skills" class="hover:text-cyan-400 transition-colors">Skills</a>
+            <a href="#services" class="hover:text-cyan-400 transition-colors">Services</a>
+            <a href="#portfolio" class="hover:text-cyan-400 transition-colors">Portfolio</a>
+            <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
+          </nav>
+
+          <!-- Social media icons in footer -->
+          <div class="flex items-center gap-3">
+            <a href="#" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/50 flex items-center justify-center transition-all text-sm" aria-label="LinkedIn">
+              <i class="bi bi-linkedin"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/50 flex items-center justify-center transition-all text-sm" aria-label="GitHub">
+              <i class="bi bi-github"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/50 flex items-center justify-center transition-all text-sm" aria-label="Dribbble">
+              <i class="bi bi-dribbble"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/50 flex items-center justify-center transition-all text-sm" aria-label="Twitter">
+              <i class="bi bi-twitter-x"></i>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Copyright -->
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+          <p>© 2025 Zeeshan Anwer. All rights reserved. Crafted with passion, Bootstrap 5 & Tailwind CSS.</p>
+          <div class="flex gap-6">
+            <a href="#home" class="hover:text-slate-400 transition-colors">Back to top <i class="bi bi-arrow-up"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Bootstrap 5 JavaScript Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Mobile navigation toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // Contact form interaction
+    function handleSubmit() {
+      const btn = document.getElementById('submitBtn');
+      const alertBox = document.getElementById('formAlert');
+      const form = document.getElementById('contactForm');
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span> Sending...';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Message Sent!</span> <i class="bi bi-check-lg text-black"></i>';
+        alertBox.classList.remove('hidden');
+        form.reset();
+
+        setTimeout(() => {
+          btn.innerHTML = '<span>Send Message</span> <i class="bi bi-send-fill text-black"></i>';
+        }, 4000);
+      }, 1000);
+    }
+
+    // Scroll Navbar Effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('mainNav');
+      if (window.scrollY > 40) {
+        nav.classList.add('py-1', 'shadow-2xl', 'shadow-cyan-950/20');
+      } else {
+        nav.classList.remove('py-1', 'shadow-2xl', 'shadow-cyan-950/20');
+      }
+    });
+  </script>
+</body>
+</html>
